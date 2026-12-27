@@ -1,6 +1,6 @@
 {
   "name": "vite-plugin-click-to-source",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Alt+click a React element in development to open its JSX in your editor.",
   "keywords": [
     "vite",

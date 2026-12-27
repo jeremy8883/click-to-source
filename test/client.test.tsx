@@ -1,4 +1,4 @@
-import { act, createElement, type ReactNode } from 'react'
+import { act, createElement, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeAll, expect, test, vi } from 'vitest'
 
@@ -39,7 +39,13 @@ beforeAll(async () => {
   Element.prototype.scrollIntoView = () => {}
   const container = document.createElement('div')
   document.body.append(container)
-  await act(async () => createRoot(container).render(<Page />))
+  await act(async () =>
+    createRoot(container).render(
+      <StrictMode>
+        <Page />
+      </StrictMode>,
+    ),
+  )
 })
 
 afterEach(() => press('Escape'))
@@ -48,7 +54,8 @@ test('lists the tags around the click, outermost first', () => {
   altClick(document.querySelector('button')!)
 
   expect(rows()).toEqual([
-    '<Page>client.test.tsx:42',
+    '<StrictMode>client.test.tsx:44',
+    '<Page>client.test.tsx:45',
     '<main>client.test.tsx:20',
     '<Button>client.test.tsx:21',
     '<Library>client.test.tsx:14',

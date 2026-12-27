@@ -38,7 +38,14 @@ const sourceOf = (fiber: Fiber): Source | undefined => {
 
 const nameOf = (type: unknown): string => {
   if (typeof type === 'string') return type
-  if (typeof type === 'symbol') return type.description ?? 'Anonymous'
+  // React's own tags are symbols like Symbol.for('react.strict_mode').
+  if (typeof type === 'symbol') {
+    const words = (type.description ?? 'anonymous').replace(/^react\./, '')
+    return words
+      .split('_')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join('')
+  }
   if (typeof type === 'function' || (typeof type === 'object' && type)) {
     const t = type as {
       displayName?: string
