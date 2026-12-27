@@ -5,6 +5,10 @@ tags around it, from the root down to what you clicked. Hover or use ↑/↓ to
 highlight each one on the page; Enter opens your editor at that line, and C
 copies `path:line`.
 
+| Alt+click "Save changes"                                                                                               | Press ↑ to reach the card around it                                                                                                     |
+| ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| ![The menu, with the Button selected](https://raw.githubusercontent.com/jeremy8883/click-to-source/main/docs/menu.png) | ![The menu, with the Card selected and highlighted](https://raw.githubusercontent.com/jeremy8883/click-to-source/main/docs/menu-up.png) |
+
 ```ts
 import react from '@vitejs/plugin-react'
 import { clickToSource } from 'vite-plugin-click-to-source'
