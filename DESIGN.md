@@ -42,7 +42,8 @@ Opening the editor uses Vite's own `/__open-in-editor` endpoint. Set
   encloses the click, even ones passed in as `children` from another file. The
   owner chain would show only the components that rendered it, and skip the
   layout around it.
-- **No patching of React.** The reference plugin rewrites React's runtime with
+- **No patching of React.** [vite-plugin-react-click-to-component](https://github.com/ArnaudBarre/vite-plugin-react-click-to-component),
+  which inspired this one, rewrites React's runtime with
   regular expressions to keep `source`. A wrapper around `jsxDEV` only relies
   on `fiber.memoizedProps` being the element's props, which React has kept for
   years.

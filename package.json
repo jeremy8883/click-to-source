@@ -2,7 +2,24 @@
   "name": "vite-plugin-click-to-source",
   "version": "0.1.0",
   "description": "Alt+click a React element in development to open its JSX in your editor.",
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "react",
+    "devtools",
+    "click-to-component",
+    "open-in-editor"
+  ],
+  "author": "Jeremy Casey",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremy8883/click-to-source.git"
+  },
+  "homepage": "https://github.com/jeremy8883/click-to-source#readme",
+  "bugs": {
+    "url": "https://github.com/jeremy8883/click-to-source/issues"
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -21,7 +38,8 @@
     "dev": "pnpm build && vite playground",
     "check": "pnpm build && tsc --noEmit && prettier --check . && vitest run",
     "format": "prettier --write .",
-    "test": "pnpm build && vitest run"
+    "test": "pnpm build && vitest run",
+    "prepublishOnly": "pnpm check"
   },
   "peerDependencies": {
     "react": ">=19",
