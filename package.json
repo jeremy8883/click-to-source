@@ -1,0 +1,46 @@
+{
+  "name": "vite-plugin-click-to-source",
+  "version": "0.1.0",
+  "description": "Alt+click a React element in development to open its JSX in your editor.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "dev": "pnpm build && vite playground",
+    "check": "pnpm build && tsc --noEmit && prettier --check . && vitest run",
+    "format": "prettier --write .",
+    "test": "pnpm build && vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "vite": ">=7"
+  },
+  "devDependencies": {
+    "@mantine/core": "^9.9.2",
+    "@mantine/hooks": "^9.9.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "playwright": "~1.60.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
